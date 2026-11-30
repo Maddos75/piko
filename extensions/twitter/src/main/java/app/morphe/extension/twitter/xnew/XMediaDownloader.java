@@ -185,12 +185,13 @@ public final class XMediaDownloader {
             boolean[] checked = new boolean[items.size()];
             for (int i = 0; i < items.size(); i++) {
                 labels[i] = items.get(i).label;
+                checked[i] = true; // tout est coché par défaut : « Télécharger » = tout
             }
 
-            new AlertDialog.Builder(activity)
-                    .setTitle("Télécharger les médias")
+            AlertDialog dialog = new AlertDialog.Builder(activity)
+                    .setTitle("Télécharger (" + items.size() + " médias)")
                     .setMultiChoiceItems(labels, checked, (d, which, isChecked) -> checked[which] = isChecked)
-                    .setPositiveButton("Sélection", (d, w) -> {
+                    .setPositiveButton("Télécharger", (d, w) -> {
                         List<MediaItem> selected = new ArrayList<>();
                         for (int i = 0; i < items.size(); i++) if (checked[i]) selected.add(items.get(i));
                         if (selected.isEmpty()) {
@@ -199,9 +200,10 @@ public final class XMediaDownloader {
                             download(activity, selected);
                         }
                     })
-                    .setNeutralButton("Tout télécharger", (d, w) -> download(activity, items))
+                    .setNeutralButton("Tout", (d, w) -> download(activity, items))
                     .setNegativeButton("Annuler", null)
-                    .show();
+                    .create();
+            dialog.show();
         } catch (Throwable t) {
             Log.e(TAG, "showDialog failed", t);
             download(activity, items);
@@ -253,17 +255,21 @@ public final class XMediaDownloader {
         return "jpg";
     }
 
-    /** Version originale (pleine résolution) d'une image pbs.twimg.com. */
+    private static final Pattern MEDIA_PATH = Pattern.compile("/media/([A-Za-z0-9_-]+)(?:\\.([A-Za-z]+))?");
+
+    /** Version originale (pleine résolution) d'une image pbs.twimg.com/media/... */
     static String originalImageUrl(String url) {
         try {
             Uri uri = Uri.parse(url);
-            if (uri.getHost() == null || !uri.getHost().contains("twimg.com")) return url;
-            String ext = imageExtension(url);
             String path = uri.getPath();
             if (path == null) return url;
-            int dot = path.lastIndexOf('.');
-            if (dot > path.lastIndexOf('/')) path = path.substring(0, dot);
-            return uri.getScheme() + "://" + uri.getHost() + path + "?format=" + ext + "&name=orig";
+            Matcher m = MEDIA_PATH.matcher(path);
+            if (!m.find()) return url;
+            String id = m.group(1);
+            String format = uri.getQueryParameter("format");
+            if (format == null || format.isEmpty()) format = m.group(2);
+            if (format == null || format.isEmpty() || format.equalsIgnoreCase("webp")) format = "jpg";
+            return "https://pbs.twimg.com/media/" + id + "?format=" + format.toLowerCase() + "&name=orig";
         } catch (Throwable t) {
             return url;
         }
