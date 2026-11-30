@@ -55,17 +55,50 @@ public final class XMediaDownloader {
         currentActivity = new WeakReference<>(activity);
     }
 
+    private static final class Variant {
+        final String url;
+        final long bitrate;
+        final int height;
+
+        Variant(String url, long bitrate, int height) {
+            this.url = url;
+            this.bitrate = bitrate;
+            this.height = height;
+        }
+    }
+
     private static final class MediaItem {
         final String id;
         final boolean isVideo;
         final String url;
         final String label;
+        /** Variantes mp4 triées de la meilleure à la moins bonne (vidéos/GIF uniquement). */
+        final List<Variant> variants;
 
-        MediaItem(String id, boolean isVideo, String url, String label) {
+        MediaItem(String id, boolean isVideo, String url, String label, List<Variant> variants) {
             this.id = id;
             this.isVideo = isVideo;
             this.url = url;
             this.label = label;
+            this.variants = variants;
+        }
+
+        MediaItem withUrl(String newUrl) {
+            return new MediaItem(id, isVideo, newUrl, label, variants);
+        }
+    }
+
+    private static final Pattern RESOLUTION = Pattern.compile("/(\\d{2,5})x(\\d{2,5})/");
+
+    private static int heightOf(String url) {
+        Matcher m = RESOLUTION.matcher(url);
+        if (!m.find()) return 0;
+        try {
+            int w = Integer.parseInt(m.group(1));
+            int h = Integer.parseInt(m.group(2));
+            return Math.min(w, h); // 1280x720 et 720x1280 -> 720p
+        } catch (NumberFormatException e) {
+            return 0;
         }
     }
 
@@ -177,7 +210,7 @@ public final class XMediaDownloader {
     private static void showDialog(Activity activity, List<MediaItem> items) {
         try {
             if (items.size() == 1) {
-                download(activity, items);
+                askQualityThenDownload(activity, items);
                 return;
             }
 
@@ -197,10 +230,10 @@ public final class XMediaDownloader {
                         if (selected.isEmpty()) {
                             Toast.makeText(activity, "Aucun média sélectionné", Toast.LENGTH_SHORT).show();
                         } else {
-                            download(activity, selected);
+                            askQualityThenDownload(activity, selected);
                         }
                     })
-                    .setNeutralButton("Tout", (d, w) -> download(activity, items))
+                    .setNeutralButton("Tout", (d, w) -> askQualityThenDownload(activity, items))
                     .setNegativeButton("Annuler", null)
                     .create();
             dialog.show();
@@ -208,6 +241,60 @@ public final class XMediaDownloader {
             Log.e(TAG, "showDialog failed", t);
             download(activity, items);
         }
+    }
+
+    // ---------------------------------------------------------------- qualité vidéo
+
+    /** Si des vidéos ont plusieurs qualités, demande laquelle, puis télécharge. */
+    private static void askQualityThenDownload(Activity activity, List<MediaItem> items) {
+        java.util.TreeSet<Integer> heights = new java.util.TreeSet<>(java.util.Collections.reverseOrder());
+        for (MediaItem item : items) {
+            if (!item.isVideo || item.variants.size() < 2) continue;
+            for (Variant v : item.variants) if (v.height > 0) heights.add(v.height);
+        }
+        if (heights.size() < 2) {
+            download(activity, items);
+            return;
+        }
+
+        List<Integer> options = new ArrayList<>(heights);
+        String[] labels = new String[options.size()];
+        for (int i = 0; i < options.size(); i++) {
+            int h = options.get(i);
+            labels[i] = h + "p" + (i == 0 ? " (meilleure)" : "");
+        }
+
+        try {
+            new AlertDialog.Builder(activity)
+                    .setTitle("Qualité vidéo")
+                    .setItems(labels, (d, which) -> download(activity, withQuality(items, options.get(which))))
+                    .setNegativeButton("Annuler", null)
+                    .show();
+        } catch (Throwable t) {
+            Log.e(TAG, "quality dialog failed", t);
+            download(activity, items);
+        }
+    }
+
+    /** Pour chaque vidéo : la meilleure variante dont la hauteur ne dépasse pas [maxHeight]. */
+    private static List<MediaItem> withQuality(List<MediaItem> items, int maxHeight) {
+        List<MediaItem> result = new ArrayList<>();
+        for (MediaItem item : items) {
+            if (!item.isVideo || item.variants.isEmpty()) {
+                result.add(item);
+                continue;
+            }
+            Variant chosen = null;
+            for (Variant v : item.variants) { // triées de la meilleure à la moins bonne
+                if (v.height <= maxHeight) {
+                    chosen = v;
+                    break;
+                }
+            }
+            if (chosen == null) chosen = item.variants.get(item.variants.size() - 1);
+            result.add(item.withUrl(chosen.url));
+        }
+        return result;
     }
 
     // ---------------------------------------------------------------- download
@@ -383,32 +470,34 @@ public final class XMediaDownloader {
         String id = idMatcher.find() ? idMatcher.group(1) : String.valueOf(str.hashCode());
 
         if (video) {
-            String bestUrl = null;
-            long bestRate = -1;
+            List<Variant> variants = new ArrayList<>();
+            java.util.Set<String> seen = new java.util.HashSet<>();
             Matcher m = VARIANT.matcher(str);
             while (m.find()) {
                 String url = m.group(1);
                 String type = m.group(3);
                 if (!type.contains("mp4") && !url.contains(".mp4")) continue;
+                if (!seen.add(url)) continue;
                 long rate;
                 try {
                     rate = Long.parseLong(m.group(2).trim());
                 } catch (NumberFormatException e) {
                     rate = 0;
                 }
-                if (rate > bestRate) {
-                    bestRate = rate;
-                    bestUrl = url;
-                }
+                variants.add(new Variant(url, rate, heightOf(url)));
             }
-            if (bestUrl == null) return null;
+            if (variants.isEmpty()) return null;
+            java.util.Collections.sort(variants, (a, b) -> {
+                if (a.height != b.height) return Integer.compare(b.height, a.height);
+                return Long.compare(b.bitrate, a.bitrate);
+            });
             boolean gif = str.startsWith("MediaContentGif(");
-            return new MediaItem(id, true, bestUrl, (gif ? "GIF " : "Vidéo ") + number);
+            return new MediaItem(id, true, variants.get(0).url, (gif ? "GIF " : "Vidéo ") + number, variants);
         }
 
         Matcher m = IMAGE_URL.matcher(str);
         if (!m.find()) return null;
-        return new MediaItem(id, false, originalImageUrl(m.group(1)), "Photo " + number);
+        return new MediaItem(id, false, originalImageUrl(m.group(1)), "Photo " + number, java.util.Collections.emptyList());
     }
 
     private static Context findContext(Object presenter) {
