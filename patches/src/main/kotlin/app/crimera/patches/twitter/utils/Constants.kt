@@ -19,6 +19,20 @@ object Constants {
                 ),
         )
 
+    // Nouvelle app X réécrite (12.20+, package com.x.*). Les anciens patches Piko ne s'y appliquent pas.
+    val COMPATIBILITY_X_NEW =
+        Compatibility(
+            name = "X",
+            packageName = "com.twitter.android",
+            apkFileType = ApkFileType.APKM,
+            appIconColor = 0x000000,
+            targets =
+                listOf(
+                    AppTarget(version = "12.46.1-prod.01"),
+                    AppTarget(version = "12.45.1-prod.01"),
+                ),
+        )
+
     const val INTEGRATIONS_PACKAGE = "Lapp/morphe/extension/twitter"
     const val STRING_REF_DESCRIPTOR = "Lapp/morphe/extension/shared/StringRef"
     const val UTILS_DESCRIPTOR = "$INTEGRATIONS_PACKAGE/Utils"
