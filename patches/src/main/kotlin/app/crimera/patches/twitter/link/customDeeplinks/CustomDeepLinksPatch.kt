@@ -13,6 +13,7 @@ import app.morphe.util.asSequence
 val customDeepLinksPatch =
     patch(
         name = "Handle custom twitter links",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description =
             "Adds support for opening custom twitter links such as vxtwitter, fxtwitter, and fixupx within the app. " +
                 "These will have to be manually enabled under the \"Open by default\" section in the app info!",
