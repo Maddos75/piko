@@ -1,8 +1,8 @@
 /*
  * Fork Maddos75/piko — téléchargeur de médias pour la nouvelle app X (12.20+, code com.x.*).
  *
- * Appelé par le patch "Download button (new X)" quand on appuie sur le compteur de vues
- * d'un post. Les classes de X sont brouillées : tout passe par la réflexion et par le
+ * Appelé par le patch "Download button (new X)" : bouton de téléchargement ajouté après le
+ * signet dans la barre d'actions des posts. Les classes de X sont brouillées : tout passe par la réflexion et par le
  * toString() des data classes Kotlin ("MediaContentVideo(mediaId=..., ...)"), qui lui
  * n'est pas brouillé.
  *
@@ -69,30 +69,106 @@ public final class XMediaDownloader {
         }
     }
 
+    // ---------------------------------------------------------------- bouton dans la barre
+
+    /** Nom de la constante d'action réutilisée pour notre bouton (voir DownloadButtonPatch). */
+    private static final String DOWNLOAD_ACTION = "TwitterShare";
+
+    private static WeakReference<Object> pendingPresenter = new WeakReference<>(null);
+    private static final Map<Object, Boolean> HAS_MEDIA =
+            java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    /** Appelé juste avant que le presenter de la barre construise son état. */
+    public static void setPendingPresenter(Object presenter) {
+        pendingPresenter = new WeakReference<>(presenter);
+    }
+
     /**
-     * Appelé quand on appuie sur le compteur de vues.
-     *
-     * @param presenter le presenter de la barre d'actions (contient le post).
-     * @return true si on a géré l'appui (le post a des médias), false pour garder le comportement normal.
+     * Ajoute l'entrée « télécharger » après le signet si le post contient des médias.
+     * Reçoit et renvoie la liste d'entrées de la barre (une java.util.List).
      */
-    public static boolean onViewCountClicked(Object presenter) {
+    public static Object addDownloadEntry(Object entries) {
+        try {
+            Object presenter = pendingPresenter.get();
+            if (presenter == null || !(entries instanceof List)) return entries;
+            List<?> list = (List<?>) entries;
+            if (list.isEmpty()) return entries;
+
+            Boolean hasMedia = HAS_MEDIA.get(presenter);
+            if (hasMedia == null) {
+                hasMedia = !collectMedia(presenter).isEmpty();
+                HAS_MEDIA.put(presenter, hasMedia);
+            }
+            if (!hasMedia) return entries;
+
+            Object sample = list.get(0);
+            Field actionField = null;
+            for (Field f : sample.getClass().getDeclaredFields()) {
+                if (!Modifier.isStatic(f.getModifiers()) && f.getType().isEnum()) {
+                    actionField = f;
+                    break;
+                }
+            }
+            if (actionField == null) return entries;
+            actionField.setAccessible(true);
+
+            int insertAt = -1;
+            int shareIndex = -1;
+            for (int i = 0; i < list.size(); i++) {
+                Object action = actionField.get(list.get(i));
+                String name = action instanceof Enum ? ((Enum<?>) action).name() : "";
+                if (DOWNLOAD_ACTION.equals(name)) return entries; // déjà présent
+                if (name.equals("AddToBookmarks") || name.equals("RemoveFromBookmarks")) insertAt = i + 1;
+                if (name.equals("Share") && shareIndex < 0) shareIndex = i;
+            }
+            if (insertAt < 0) insertAt = shareIndex >= 0 ? shareIndex : list.size();
+
+            Object entry = newEntry(sample.getClass(), actionField.getType());
+            if (entry == null) return entries;
+
+            ArrayList<Object> result = new ArrayList<>(list);
+            result.add(insertAt, entry);
+            return result;
+        } catch (Throwable t) {
+            Log.e(TAG, "addDownloadEntry failed", t);
+            return entries;
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static Object newEntry(Class<?> entryClass, Class<?> enumClass) throws Exception {
+        Object action = Enum.valueOf((Class<Enum>) enumClass, DOWNLOAD_ACTION);
+        for (java.lang.reflect.Constructor<?> c : entryClass.getDeclaredConstructors()) {
+            Class<?>[] p = c.getParameterTypes();
+            if (p.length == 3 && p[0] == enumClass && p[1] == Long.class && p[2] == boolean.class) {
+                c.setAccessible(true);
+                return c.newInstance(action, null, true);
+            }
+        }
+        return null;
+    }
+
+    /** Clic sur notre bouton dans la barre. */
+    public static void onDownloadButtonClicked(Object presenter) {
         try {
             List<MediaItem> items = collectMedia(presenter);
-            if (items.isEmpty()) return false;
-
             Context context = findContext(presenter);
             Activity activity = context instanceof Activity ? (Activity) context : currentActivity.get();
+            Context toastContext = activity != null ? activity : context;
 
+            if (items.isEmpty()) {
+                if (toastContext != null) {
+                    Toast.makeText(toastContext, "Aucun média à télécharger", Toast.LENGTH_SHORT).show();
+                }
+                return;
+            }
             if (activity == null || activity.isFinishing()) {
                 if (context != null) download(context, items);
-                return context != null;
+                return;
             }
-
             activity.runOnUiThread(() -> showDialog(activity, items));
-            return true;
         } catch (Throwable t) {
-            Log.e(TAG, "onViewCountClicked failed", t);
-            return false;
+            Log.e(TAG, "onDownloadButtonClicked failed", t);
         }
     }
 
