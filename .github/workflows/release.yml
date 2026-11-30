@@ -46,7 +46,8 @@ jobs:
         id: ver
         run: |
           base=$(grep -E '^version' gradle.properties | sed 's/.*= *//')
-          version="${base}-maddos.${{ github.run_number }}"
+          # Version purement numérique (Morphe compare mal les suffixes) : majeur.mineur.numéro_de_build
+          version="$(echo "$base" | cut -d. -f1-2).${{ github.run_number }}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           mpp=$(ls patches/build/libs/*.mpp | grep -v -e sources -e javadoc | head -n1)
           cp "$mpp" "patches-${version}.mpp"
