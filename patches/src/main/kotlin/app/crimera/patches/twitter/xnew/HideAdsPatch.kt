@@ -107,7 +107,7 @@ val hideAdsNewXPatch =
 
             var patched = 0
             callerClasses.forEach { type ->
-                mutableClassDefBy(type).methods.forEach { method ->
+                mutableClassDefBy(type).methods.filter { it.implementation != null }.forEach { method ->
                     val indexes =
                         method.instructions.mapIndexedNotNull { index, ins ->
                             val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: return@mapIndexedNotNull null

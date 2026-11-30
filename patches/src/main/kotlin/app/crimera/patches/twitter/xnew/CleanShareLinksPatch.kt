@@ -75,7 +75,7 @@ val cleanShareLinksNewXPatch =
             var patched = 0
             targets.forEach { (type, sinks) ->
                 val sinkSet = sinks.toSet()
-                mutableClassDefBy(type).methods.forEach { method ->
+                mutableClassDefBy(type).methods.filter { it.implementation != null }.forEach { method ->
                     val hits =
                         method.instructions.mapIndexedNotNull { index, ins ->
                             val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: return@mapIndexedNotNull null

@@ -196,7 +196,7 @@ val downloadButtonNewXPatch =
 
             // ------------------------------------------------------------------ 2. entrée dans la barre
             var injected = 0
-            presenterClass.methods.filter { !it.isStatic() }.forEach { method ->
+            presenterClass.methods.filter { !it.isStatic() && it.implementation != null }.forEach { method ->
                 val indexes =
                     method.instructions.mapIndexedNotNull { index, ins ->
                         val ref = ins.ref() as? MethodReference ?: return@mapIndexedNotNull null
