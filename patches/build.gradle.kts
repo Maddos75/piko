@@ -2,12 +2,12 @@ group = "crimera"
 
 patches {
     about {
-        name = "Piko"
+        name = "Piko (Maddos75)"
         description = "Morphe patches focused on Twitter/X"
         source = "git@github.com:crimera/piko.git"
         author = "crimera"
         contact = "na"
-        website = "https://github.com/crimera/piko"
+        website = "https://github.com/Maddos75/piko"
         license = "GNU General Public License v3.0"
     }
 }
