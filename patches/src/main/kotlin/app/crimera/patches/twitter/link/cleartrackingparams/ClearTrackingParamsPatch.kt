@@ -35,7 +35,7 @@ val clearTrackingParamsPatch =
     patch(
         name = "Clear tracking params",
         description = "Removes tracking parameters when sharing links",
-        default = true,
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

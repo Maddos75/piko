@@ -31,6 +31,7 @@ private object CommModelFingerprint : Fingerprint(
 val hideCommunityBadge =
     patch(
         name = "Hide community badges",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

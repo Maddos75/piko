@@ -29,6 +29,7 @@ private object SearchDbInsertFingerprint : Fingerprint(
 val pauseSearchSuggestion =
     patch(
         name = "Pause search suggestions",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Search suggestions will not be saved locally",
     ) {
         compatibleWith(COMPATIBILITY_X)

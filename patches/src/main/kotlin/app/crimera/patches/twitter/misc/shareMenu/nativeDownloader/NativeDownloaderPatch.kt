@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.patch
 val nativeDownloaderPatch =
     patch(
         name = "Native downloader",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Requires X 11.0.0-release.0 or higher.",
     ) {
         compatibleWith(COMPATIBILITY_X)

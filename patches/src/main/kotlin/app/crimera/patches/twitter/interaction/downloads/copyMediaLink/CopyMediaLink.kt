@@ -32,7 +32,7 @@ internal object DownloadCallFingerprint : Fingerprint(
 val copyMediaLink =
     patch(
         name = "Add ability to copy media link",
-        default = true,
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
 

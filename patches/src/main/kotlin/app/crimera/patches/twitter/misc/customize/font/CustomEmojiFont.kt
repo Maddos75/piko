@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 val customEmojiFont =
     patch(
         name = "Custom emoji font",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Customise emoji font style",
     ) {
         compatibleWith(COMPATIBILITY_X)

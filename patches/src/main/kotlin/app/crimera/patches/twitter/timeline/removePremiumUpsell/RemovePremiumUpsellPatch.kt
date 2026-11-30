@@ -29,6 +29,7 @@ private object RemovePremiumUpsellPatchFingerprint : Fingerprint(
 val disablePremiumUpsellPatch =
     patch(
         name = "Remove premium upsell",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Removes premium upsells",
     ) {
         compatibleWith(COMPATIBILITY_X)

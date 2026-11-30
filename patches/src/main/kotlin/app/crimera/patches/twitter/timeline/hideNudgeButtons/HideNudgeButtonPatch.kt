@@ -28,6 +28,7 @@ private object HideNudgeButtonPatchFingerprint : Fingerprint(
 val hideNudgeButtonPatch =
     patch(
         name = "Hide nudge button",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Hides follow/subscribe/follow back buttons on posts",
     ) {
         compatibleWith(COMPATIBILITY_X)

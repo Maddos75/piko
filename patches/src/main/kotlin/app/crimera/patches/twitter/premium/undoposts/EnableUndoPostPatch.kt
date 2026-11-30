@@ -52,6 +52,7 @@ private object undoPost3Fingerprint : Fingerprint(
 val enableUndoPostPatch =
     patch(
         name = "Enable Undo Posts",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Enables ability to undo posts before posting",
     ) {
         compatibleWith(COMPATIBILITY_X)

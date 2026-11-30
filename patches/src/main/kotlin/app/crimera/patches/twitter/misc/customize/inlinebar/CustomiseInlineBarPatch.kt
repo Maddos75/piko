@@ -31,6 +31,7 @@ private object CustomiseInlineBarFingerprint : Fingerprint(
 val customiseInlineBarPatch =
     patch(
         name = "Customize Inline action Bar items",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

@@ -63,6 +63,7 @@ private fun getXLiteSettingItemsAdderFingerprint(migratedToXLite: Boolean) = obj
 val blockRedirectingToXLitePatch =
     patch(
         name = "Block redirecting to X Lite",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Blocks redirecting to the new X Android UI on launch",
     ) {
         compatibleWith(COMPATIBILITY_X)

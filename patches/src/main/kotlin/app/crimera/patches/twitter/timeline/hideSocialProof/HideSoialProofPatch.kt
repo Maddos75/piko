@@ -26,6 +26,7 @@ private object HideSocialProofPatchFingerprint : Fingerprint(
 val hideSocialProofPatch =
     patch(
         name = "Hide followed by context",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Hides followed by context under profile",
     ) {
         compatibleWith(COMPATIBILITY_X)

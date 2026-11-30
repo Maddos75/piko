@@ -28,6 +28,7 @@ private object customiseNavBarFingerprint : Fingerprint(
 val customiseSideBarPatch =
     patch(
         name = "Customize side bar items",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

@@ -30,6 +30,7 @@ private object HidePromotedTrendFingerprint : Fingerprint(
 val hideAds =
     patch(
         name = "Remove Ads",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Removed promoted posts, trends and google ads",
     ) {
         compatibleWith(COMPATIBILITY_X)

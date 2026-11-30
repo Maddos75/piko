@@ -33,6 +33,7 @@ private object CustomiseProfileTabsFingerprint : Fingerprint(
 val customiseProfileTabsPatch =
     patch(
         name = "Customize profile tabs",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

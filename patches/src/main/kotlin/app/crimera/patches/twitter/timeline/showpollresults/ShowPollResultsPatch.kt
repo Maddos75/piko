@@ -30,6 +30,7 @@ private object JsonCardInstanceDataFingerprint : Fingerprint(
 val showPollResultsPatch =
     patch(
         name = "Show poll results",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Adds an option to show poll results without voting",
     ) {
         compatibleWith(COMPATIBILITY_X)

@@ -29,6 +29,7 @@ private object HideFABFingerprint : Fingerprint(
 val hideFABPatch =
     patch(
         name = "Hide FAB",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Adds an option to hide Floating action button",
     ) {
         compatibleWith(COMPATIBILITY_X)

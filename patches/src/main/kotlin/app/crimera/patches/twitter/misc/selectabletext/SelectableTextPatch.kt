@@ -41,6 +41,7 @@ private val selectableTextResourcePatch =
 val selectableTextPatch =
     patch(
         name = "Selectable Text",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Makes bio and username selectable",
     ) {
         compatibleWith(COMPATIBILITY_X)

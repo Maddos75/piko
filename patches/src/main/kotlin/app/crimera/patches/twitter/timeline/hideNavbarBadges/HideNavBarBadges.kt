@@ -23,6 +23,7 @@ private object BadgeNumberFingerprint : Fingerprint(
 val hideNavBarBadgesPatch =
     patch(
         name = "Hide badges from navigation bar icons",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Hides notification nudges & counts from navigation bar icons",
     ) {
         compatibleWith(COMPATIBILITY_X)

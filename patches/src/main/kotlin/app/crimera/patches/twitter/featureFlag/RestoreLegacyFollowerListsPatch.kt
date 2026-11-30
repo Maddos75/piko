@@ -17,7 +17,7 @@ val restoreLegacyFollowerListsPatch =
     patch(
         name = "Restore legacy follower lists",
         description = "Restores the legacy follower and following list screen.",
-        default = true,
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(featureFlagPatch, settingsPatch)

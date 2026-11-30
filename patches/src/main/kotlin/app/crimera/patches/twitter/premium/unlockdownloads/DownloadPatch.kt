@@ -57,6 +57,7 @@ private object MediaEntityFingerprint : Fingerprint(
 val downloadPatch =
     patch(
         name = "Download patch",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Unlocks the ability to download videos and gifs from Twitter/X",
     ) {
         compatibleWith(COMPATIBILITY_X)

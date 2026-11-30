@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 val hideRecommendationItemsPatch =
     patch(
         name = "Hide recommendation items",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Adds options to hide recommendation items such as \"Who to follow\" and \"Today's news\" in timeline, search, and replies.",
     ) {
         compatibleWith(COMPATIBILITY_X)

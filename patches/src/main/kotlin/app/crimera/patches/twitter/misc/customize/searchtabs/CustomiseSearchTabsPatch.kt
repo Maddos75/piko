@@ -31,6 +31,7 @@ private object CustomiseSearchTabsPatchFingerprint : Fingerprint(
 val customiseSearchTabsPatch =
     patch(
         name = "Customize search tab items",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

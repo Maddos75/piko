@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 val forceTranslate =
     patch(
         name = "Force enable translate",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Get translate option for all posts",
     ) {
         compatibleWith(COMPATIBILITY_X)

@@ -38,6 +38,7 @@ private object tweetTweetStatViewTextFingerprint : Fingerprint(
 val hidePostMetrics =
     patch(
         name = "Hide post metrics",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Hides like, reposts etc counts.",
     ) {
         compatibleWith(COMPATIBILITY_X)

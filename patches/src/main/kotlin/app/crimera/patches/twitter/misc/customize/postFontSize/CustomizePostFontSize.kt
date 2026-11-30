@@ -26,6 +26,7 @@ private object CustomiseNavBarFingerprint : Fingerprint(
 val customizePostFontSize =
     patch(
         name = "Customise post font size",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

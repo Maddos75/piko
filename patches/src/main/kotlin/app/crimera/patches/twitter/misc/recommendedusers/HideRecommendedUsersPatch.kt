@@ -31,6 +31,7 @@ private object HideRecommendedUsersFingerprint : Fingerprint(
 val hideRecommendedUsers =
     patch(
         name = "Hide Recommended Users",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Hide recommended users that pops up when you follow someone",
     ) {
         compatibleWith(COMPATIBILITY_X)

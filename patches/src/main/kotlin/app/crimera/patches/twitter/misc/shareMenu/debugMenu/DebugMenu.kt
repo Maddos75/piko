@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 val debugMenu =
     patch(
         name = "Enable debug menu for posts",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch, versionCheckPatch)

@@ -16,6 +16,7 @@ import app.morphe.patcher.patch.patch
 val legacyShareLinksPatch =
     patch(
         name = "Legacy share links",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Brings back username on post share links. Works post 11.4x.xx",
     ) {
         compatibleWith(COMPATIBILITY_X)

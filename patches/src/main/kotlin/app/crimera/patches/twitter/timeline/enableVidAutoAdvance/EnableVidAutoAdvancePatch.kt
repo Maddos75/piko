@@ -29,6 +29,7 @@ private object EnableVidAutoAdvancePatchFingerprint : Fingerprint(
 val enableVidAutoAdvancePatch =
     patch(
         name = "Control video auto scroll",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Control video auto scroll in immersive view",
     ) {
         compatibleWith(COMPATIBILITY_X)

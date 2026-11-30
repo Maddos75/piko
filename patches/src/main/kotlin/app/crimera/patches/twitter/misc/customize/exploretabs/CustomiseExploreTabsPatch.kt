@@ -29,6 +29,7 @@ private object CustomiseExploreTabsFingerprint : Fingerprint(
 val customiseExploreTabsPatch =
     patch(
         name = "Customize explore tabs",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

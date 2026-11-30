@@ -35,7 +35,7 @@ val changeDownloadDirPatch =
     patch(
         name = "Custom download folder",
         description = "Change the download directory for video downloads",
-        default = true,
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

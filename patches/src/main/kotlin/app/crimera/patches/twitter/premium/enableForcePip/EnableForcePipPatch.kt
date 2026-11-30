@@ -34,6 +34,7 @@ private object EnableForcePip2Fingerprint : Fingerprint(
 val enableForcePipPatch =
     patch(
         name = "Enable PiP mode automatically",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Enables PiP mode when you close the app",
     ) {
         compatibleWith(COMPATIBILITY_X)

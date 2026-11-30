@@ -67,6 +67,7 @@ private fun getShowDialogFingerprint(dismissButtonField: FieldReference) = objec
 val blockUpdateScreenPatch =
     patch(
         name = "Block update screen",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Blocks the 'This app is out of date' update screen from being shown on launch",
     ) {
         compatibleWith(COMPATIBILITY_X)

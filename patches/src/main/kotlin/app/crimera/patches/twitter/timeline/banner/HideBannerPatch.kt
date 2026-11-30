@@ -30,6 +30,7 @@ private object HideBannerFingerprint : Fingerprint(
 val hideBannerPatch =
     patch(
         name = "Hide Banner",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Hide new post banner",
     ) {
         compatibleWith(COMPATIBILITY_X)

@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 val externalDownloaderPatch =
     patch(
         name = "Support external downloader",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch, entityGenerator, shareMenuButtonOnClickHook, browseObjectPatch)

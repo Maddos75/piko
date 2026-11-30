@@ -31,6 +31,7 @@ internal const val CLASS_NAME = "${PATCHES_DESCRIPTOR}/profile/MoreProfileInfo;"
 val moreProfileInfoPatch =
     patch(
         name = "More information on profile",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Adds more details on the profile page",
     ) {
         compatibleWith(COMPATIBILITY_X)

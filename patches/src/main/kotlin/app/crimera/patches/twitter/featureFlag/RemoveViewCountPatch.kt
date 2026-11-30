@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 val removeViewCountPatch =
     patch(
         name = "Remove view count",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Removes the view count from the bottom of tweets",
     ) {
         compatibleWith(COMPATIBILITY_X)

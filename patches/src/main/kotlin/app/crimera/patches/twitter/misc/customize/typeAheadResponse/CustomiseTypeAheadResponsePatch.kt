@@ -26,6 +26,7 @@ private object CustomiseTypeAheadResponseFingerprint : Fingerprint(
 val customiseTypeAheadResponsePatch =
     patch(
         name = "Customize search suggestions",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

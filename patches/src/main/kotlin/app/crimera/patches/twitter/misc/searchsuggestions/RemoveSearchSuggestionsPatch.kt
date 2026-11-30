@@ -30,6 +30,7 @@ private object SearchSuggestionFingerprint : Fingerprint(
 val RemoveSearchSuggestions =
     patch(
         name = "Remove search suggestions",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Hide/Remove search suggestion in explore section",
     ) {
         compatibleWith(COMPATIBILITY_X)

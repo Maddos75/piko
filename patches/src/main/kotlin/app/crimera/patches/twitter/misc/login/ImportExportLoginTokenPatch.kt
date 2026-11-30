@@ -70,6 +70,7 @@ private val importExportLoginTokenResourcePatch = patch {
 val importExportLoginTokenPatch =
     patch(
         name = "Import/Export login token",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description =
             "Adds an feature to export and import the token of accounts. " +
                 "This is useful when logging in on your second device or when re-installing piko.",

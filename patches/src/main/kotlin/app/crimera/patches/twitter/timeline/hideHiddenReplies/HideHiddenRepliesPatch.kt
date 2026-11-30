@@ -27,6 +27,7 @@ private object HideHiddenRepliesFingerprint : Fingerprint(
 val hideHiddenRepliesPatch =
     patch(
         name = "Hide hidden replies",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

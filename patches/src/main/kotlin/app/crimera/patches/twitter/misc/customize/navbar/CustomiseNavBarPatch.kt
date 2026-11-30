@@ -111,6 +111,7 @@ private object CustomiseNavBarSecondaryMapFingerprint : Fingerprint(
 val customiseNavBarPatch =
     patch(
         name = "Customize Navigation Bar items",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
 

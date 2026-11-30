@@ -26,6 +26,7 @@ internal object InputStreamFingerprint : Fingerprint(
 val responseLoggingPatch =
     patch(
         name = "Log server response",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Log json responses received from server",
     ) {
         compatibleWith(COMPATIBILITY_X)

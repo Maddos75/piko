@@ -136,6 +136,7 @@ private object ComposeSensitiveMediaInterstitialFingerprint : Fingerprint(
 val sensitiveMediaPatch =
     patch(
         name = "Show sensitive media",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

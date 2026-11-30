@@ -17,6 +17,7 @@ import app.morphe.patcher.patch.patch
 val hideBookmarkInTimelinePatch =
     patch(
         name = "Hide bookmark icon in timeline",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(featureFlagPatch, settingsPatch)

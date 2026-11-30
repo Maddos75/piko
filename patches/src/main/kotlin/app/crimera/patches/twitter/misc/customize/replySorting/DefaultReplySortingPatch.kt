@@ -40,6 +40,7 @@ private object replySortingLastSelectedFinderFingerprint : Fingerprint(
 val defaultReplySortingPatch =
     patch(
         name = "Customize default reply sorting",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

@@ -27,6 +27,7 @@ private object CustomiseTimelineTabsFingerprint : Fingerprint(
 val customiseTimelineTabsPatch =
     patch(
         name = "Customize timeline top bar",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

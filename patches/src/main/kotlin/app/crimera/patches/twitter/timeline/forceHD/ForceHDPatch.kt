@@ -31,6 +31,7 @@ private object PlayerSupportFingerprint : Fingerprint(
 val forceHDPatch =
     patch(
         name = "Enable force HD videos",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Videos will be played in highest quality always",
     ) {
         compatibleWith(COMPATIBILITY_X)

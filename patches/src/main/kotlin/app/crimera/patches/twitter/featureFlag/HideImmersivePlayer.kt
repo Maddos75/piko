@@ -17,6 +17,7 @@ import app.morphe.patcher.patch.patch
 val hideImmersivePlayer =
     patch(
         name = "Hide immersive player",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Removes swipe up for more videos in video player",
     ) {
         compatibleWith(COMPATIBILITY_X)

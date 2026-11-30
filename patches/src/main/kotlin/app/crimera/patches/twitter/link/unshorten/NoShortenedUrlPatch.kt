@@ -26,6 +26,7 @@ private object JsonObjectMapperFingerprint : Fingerprint(
 val noShortenedUrlPatch =
     patch(
         name = "No shortened URL",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Get rid of t.co short urls.",
     ) {
         compatibleWith(COMPATIBILITY_X)

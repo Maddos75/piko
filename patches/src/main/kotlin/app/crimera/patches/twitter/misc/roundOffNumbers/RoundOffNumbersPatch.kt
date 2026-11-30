@@ -36,6 +36,7 @@ private object RoundOffNumbersFingerprint : Fingerprint(
 val roundOffNumbersPatch =
     patch(
         name = "Round off numbers",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Enable or disable rounding off numbers",
     ) {
         compatibleWith(COMPATIBILITY_X)

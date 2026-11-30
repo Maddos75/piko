@@ -34,6 +34,7 @@ private object SourceLabelFingerprint : Fingerprint(
 val showSourceLabel =
     patch(
         name = "Show post source label",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Source label will be shown only on public posts",
     ) {
         compatibleWith(COMPATIBILITY_X)

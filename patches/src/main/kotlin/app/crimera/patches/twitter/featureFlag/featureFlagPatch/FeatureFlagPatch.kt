@@ -30,6 +30,7 @@ private object FeatureFlagFingerprint : Fingerprint(
 val featureFlagPatch =
     patch(
         name = "Hook feature flag",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(featureFlagResourcePatch, settingsPatch)

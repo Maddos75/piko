@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 val customFont =
     patch(
         name = "Custom font",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Customise font style",
     ) {
         compatibleWith(COMPATIBILITY_X)

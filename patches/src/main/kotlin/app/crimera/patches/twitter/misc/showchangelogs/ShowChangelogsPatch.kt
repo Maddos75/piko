@@ -27,6 +27,7 @@ private object MainActivityFingerprint : Fingerprint(
 val changelogsPatch =
     patch(
         name = "Show changelogs",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Shows changelogs when new a patch is installed.",
     ) {
         compatibleWith(COMPATIBILITY_X)

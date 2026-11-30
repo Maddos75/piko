@@ -83,6 +83,7 @@ private object HomeTimelineRenderFingerprint : Fingerprint(
 val disableAutoScrollPatch =
     patch(
         name = "Disable auto timeline scroll on launch",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)

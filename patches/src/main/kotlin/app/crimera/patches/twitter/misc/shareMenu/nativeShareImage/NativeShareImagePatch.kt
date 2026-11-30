@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.patch
 val nativeShareImagePatch =
     patch(
         name = "Share Tweet as Image",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Share tweets as rendered image. Requires X 11.0.0-release.0 or higher.",
     ) {
         compatibleWith(COMPATIBILITY_X)

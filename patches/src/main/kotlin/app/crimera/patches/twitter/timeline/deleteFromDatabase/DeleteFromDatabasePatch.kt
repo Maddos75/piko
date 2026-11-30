@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 val deleteFromDatabasePatch =
     patch(
         name = "Delete from database",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Delete entries from database(cache)",
     ) {
         compatibleWith(COMPATIBILITY_X)

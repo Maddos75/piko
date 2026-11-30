@@ -17,6 +17,7 @@ import app.morphe.patcher.patch.patch
 val hideFABMenuButtonsPatch =
     patch(
         name = "Hide FAB Menu Buttons",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(featureFlagPatch, settingsPatch)

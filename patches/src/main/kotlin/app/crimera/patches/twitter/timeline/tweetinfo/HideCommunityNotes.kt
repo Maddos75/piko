@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 val hideCommunityNotes =
     patch(
         name = "Hide Community Notes",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch, tweetInfoHook)

@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.patch
 val customSharingDomainPatch =
     patch(
         name = "Custom sharing domain",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Allows for using domains like fxtwitter when sharing tweets/posts.",
     ) {
         compatibleWith(COMPATIBILITY_X)

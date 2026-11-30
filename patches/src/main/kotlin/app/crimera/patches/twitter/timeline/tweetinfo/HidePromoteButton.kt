@@ -15,6 +15,7 @@ import app.morphe.patcher.patch.patch
 val hidePromoteButton =
     patch(
         name = "Hide promote button",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
         description = "Hides promote button under self posts",
     ) {
         compatibleWith(COMPATIBILITY_X)

@@ -31,6 +31,7 @@ private object CustomiseNotificationTabsFingerprint : Fingerprint(
 val customiseNotificationTabsPatch =
     patch(
         name = "Customize notification tabs",
+        default = false, // fork Maddos75 : X récent incompatible, désactivé par défaut
     ) {
         compatibleWith(COMPATIBILITY_X)
         dependsOn(settingsPatch)
