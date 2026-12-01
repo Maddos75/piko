@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T02:28:38",
-  "description": "Piko (fork Maddos75) – build 4a95307",
-  "download_url": "https://github.com/Maddos75/piko/releases/download/v3.12.12/patches-3.12.12.mpp",
+  "created_at": "2026-12-01T14:52:52",
+  "description": "Piko (fork Maddos75) – build 083bdd4",
+  "download_url": "https://github.com/Maddos75/piko/releases/download/v3.12.13/patches-3.12.13.mpp",
   "signature_download_url": null,
-  "version": "3.12.12"
+  "version": "3.12.13"
 }
