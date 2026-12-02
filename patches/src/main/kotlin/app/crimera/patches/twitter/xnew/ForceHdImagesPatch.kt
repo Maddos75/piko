@@ -4,8 +4,9 @@
  * La nouvelle app choisit la taille des images pbs.twimg.com/media selon la place à l'écran
  * et le réglage « économie de données » (tiny, 240x240, ..., small, medium, large), et la
  * visionneuse s'arrête à « large ». Ce patch force toujours la meilleure qualité :
- *  - fil d'actualité : « large » (2048 px) au lieu de small/medium ;
- *  - visionneuse plein écran : « 4096x4096 » (quasi original) au lieu de « large ».
+ *  - visionneuse plein écran : « 4096x4096 » (quasi original) au lieu de « large » ;
+ *  - dans le fil, X choisit selon la place à l'écran, sans dégradation « économie de données »
+ *    (réglage forcé par « Force HD videos »).
  *
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
@@ -13,7 +14,6 @@
 package app.crimera.patches.twitter.xnew
 
 import app.crimera.patches.twitter.utils.Constants.COMPATIBILITY_X_NEW
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -36,7 +36,7 @@ val forceHdImagesNewXPatch =
         name = "Force HD images (new X)",
         description =
             "Pour la nouvelle app X (12.20+). Affiche toujours les images en haute définition " +
-                "(fil : large, plein écran : 4096x4096), même avec l'économie de données.",
+                "(plein écran : 4096x4096, quasi original).",
     ) {
         compatibleWith(COMPATIBILITY_X_NEW)
 
@@ -55,27 +55,14 @@ val forceHdImagesNewXPatch =
             }
             val mutableClass = mutableClassDefBy(sizeClass ?: throw PatchException("Image size class not found"))
 
-            var feedPatched = 0
             var viewerPatched = 0
 
             mutableClass.methods.forEach { method ->
                 val params = method.parameterTypes.map { it.toString() }
 
-                // 1. Choix de la taille selon les dimensions affichées : (Integer, Integer) -> String.
-                if (!AccessFlags.STATIC.isSet(method.accessFlags) &&
-                    method.returnType == "Ljava/lang/String;" &&
-                    params == listOf("Ljava/lang/Integer;", "Ljava/lang/Integer;")
-                ) {
-                    method.addInstructions(
-                        0,
-                        """
-                        const-string p1, "large"
-                        return-object p1
-                        """.trimIndent(),
-                    )
-                    feedPatched++
-                    return@forEach
-                }
+                // 1. Fil : on laisse X choisir la taille selon la place à l'écran. Avec « Force HD videos »,
+                //    le réglage haute qualité est forcé, donc X ne dégrade plus. Forcer « large » partout
+                //    consommait trop de mémoire (Android fermait l'app en arrière-plan).
 
                 // 2. URL plein écran d'un modèle d'image : static (Image) -> String avec "large".
                 if (AccessFlags.STATIC.isSet(method.accessFlags) &&
@@ -91,6 +78,6 @@ val forceHdImagesNewXPatch =
                 }
             }
 
-            if (feedPatched == 0 && viewerPatched == 0) throw PatchException("Image size selection not found")
+            if (viewerPatched == 0) throw PatchException("Full screen image size not found")
         }
     }

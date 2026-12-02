@@ -4,7 +4,8 @@
  * Appelé sur chaque élément de fil créé à partir de la réponse du serveur. Renvoie null (élément
  * ignoré, comme X le fait déjà pour les éléments inconnus) pour :
  *  - les éléments publicitaires (classes « UrtTimeline…Ad(...) ») ;
- *  - les posts, comptes, etc. sponsorisés (champ TimelinePromotedMetadata non nul).
+ *  - les posts, comptes, etc. sponsorisés (champ TimelinePromotedMetadata non nul) ;
+ *  - les tendances et bandeaux sponsorisés de l'onglet Explorer (promotedTrendId non nul).
  *
  * See the included NOTICE file for GPLv3 §7(b) terms that apply to this code.
  */
@@ -38,14 +39,31 @@ public final class XAds {
             String name = dataClassName(item);
             if (name.startsWith("UrtTimeline") && name.endsWith("Ad")) return null;
 
+            if (isPromotedTrend(item, name)) return null;
+
             for (Field f : objectFields(item.getClass())) {
                 Object value = f.get(item);
-                if (value != null && dataClassName(value).equals("TimelinePromotedMetadata")) return null;
+                if (value == null) continue;
+                String valueName = dataClassName(value);
+                if (valueName.equals("TimelinePromotedMetadata")) return null;
+                if (isPromotedTrend(value, valueName)) return null;
             }
         } catch (Throwable t) {
             Log.e(TAG, "filter failed", t);
         }
         return item;
+    }
+
+    /** Tendance / bandeau Explorer sponsorisé : EventSummary(promotedTrendId=…) ou Trend(promotedTrendId=…). */
+    private static boolean isPromotedTrend(Object obj, String name) {
+        if (!name.equals("EventSummary") && !name.equals("Trend")) return false;
+        try {
+            String s = String.valueOf(obj);
+            String prefix = name + "(promotedTrendId=";
+            return s.startsWith(prefix) && !s.startsWith(prefix + "null");
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private static String dataClassName(Object obj) {
