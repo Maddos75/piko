@@ -34,7 +34,8 @@ val disableAutoRefreshNewXPatch =
         name = "Disable auto refresh (new X)",
         description =
             "Pour la nouvelle app X (12.20+). Le fil ne se recharge plus tout seul quand on revient dans " +
-                "l'app : on garde sa position. Tirer vers le bas pour actualiser fonctionne toujours.",
+                "l'app : on garde sa position. Au démarrage, les nouveaux posts s'ajoutent au-dessus au lieu de " +
+                "remplacer ceux déjà affichés. Tirer vers le bas pour actualiser fonctionne toujours.",
     ) {
         compatibleWith(COMPATIBILITY_X_NEW)
 
@@ -83,14 +84,30 @@ val disableAutoRefreshNewXPatch =
                             }
                         }
                     indexes.sortedDescending().forEach { index ->
+                        val ins = method.getInstruction(index)
+                        val ref = (ins as ReferenceInstruction).reference as MethodReference
+                        val start = (ins as? RegisterRangeInstruction)?.startRegister ?: return@forEach
+                        val params = ref.parameterTypes.map { it.toString() }
+
                         // registres : this, 1er paramètre, puis le délai (long, 2 registres)
-                        val delayRegister =
-                            when (val ins = method.getInstruction(index)) {
-                                is RegisterRangeInstruction -> ins.startRegister + 2
-                                is FiveRegisterInstruction -> ins.registerE
-                                else -> return@forEach
+                        val delayRegister = start + 2
+
+                        // 1er booléen = « actualisation spéciale au premier chargement » (remplace le fil
+                        // en cache par de nouveaux posts). Désactivé : le 1er chargement fait une
+                        // actualisation normale, les nouveaux posts s'ajoutent au-dessus.
+                        val boolIndex = params.indexOf("Z")
+                        val boolRegister =
+                            if (boolIndex >= 0) {
+                                start + 1 + params.take(boolIndex).sumOf { if (it == "J" || it == "D") 2 else 1 }
+                            } else {
+                                -1
                             }
-                        method.addInstructions(index, "const-wide v$delayRegister, 0x7fffffffffffffffL")
+
+                        val code = buildString {
+                            appendLine("const-wide v$delayRegister, 0x7fffffffffffffffL")
+                            if (boolRegister >= 0) appendLine("const/16 v$boolRegister, 0x0")
+                        }.trim()
+                        method.addInstructions(index, code)
                         patched++
                     }
                 }
